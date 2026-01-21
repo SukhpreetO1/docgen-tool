@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  docgen:
+    build: ./docgen-tool
+    container_name: docgen-service
+    restart: always
+    env_file:
+      - ./docgen-tool/.env
+    volumes:
+      - /var/www/html/personal:/workspace/personal
+      - /var/www/html/d2itech:/workspace/d2itech
+      - ./docgen-tool/logs:/app/logs
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3001:3000"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"

@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "docgen-backend"
+    static_configs:
+      - targets: ["backend:8001"]
+  # - job_name: "docgen-frontend"
+  #   static_configs:
+  #     - targets: ["frontend:3000"]
+  # - job_name: "docgen-database"
+  #   static_configs:
+  #     - targets: ["database:5432"]

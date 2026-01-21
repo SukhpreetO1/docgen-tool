@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pymongo
+python-dotenv
+watchdog
+loguru
+pydantic
+python-jose
+passlib[bcrypt]
+prometheus_client
+smtplib3
+requests    # webhook delivery
+jinja2      # templated notifications
+slowapi
+redis
